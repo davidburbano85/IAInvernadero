@@ -4,6 +4,8 @@ from pydantic import BaseModel
 
 from main import ejecutar_modelo
 
+import traceback
+
 
 app = FastAPI()
 
@@ -51,6 +53,7 @@ def ejecutar(
             status_code=401,
             detail="Token de autenticación vacío."
         )
+    import traceback
 
     try:
 
@@ -60,6 +63,26 @@ def ejecutar(
         )
 
     except Exception as error:
+
+        print("========== ERROR EN EJECUTAR MODELO ==========")
+        print("TIPO:", type(error).__name__)
+        print("MENSAJE:", str(error))
+        traceback.print_exc()
+
+        raise HTTPException(
+            status_code=500,
+            detail=str(error)
+        )
+
+    # try:
+        
+
+    #     return ejecutar_modelo(
+    #         jwt,
+    #         solicitud.invernaderoId
+    #     )
+
+    # except Exception as error:
 
         raise HTTPException(
             status_code=500,
