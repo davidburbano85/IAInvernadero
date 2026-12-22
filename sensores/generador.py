@@ -74,23 +74,33 @@ class Generador:
 
         instrumentos = self.backend.obtener_instrumentos(
             invernadero_id
+           
         )
+        print("========== GENERADOR IA ==========")
+        print("INVERNADERO ID:", invernadero_id)
+        print("INSTRUMENTOS RECIBIDOS:", instrumentos)
+        print("TOTAL INSTRUMENTOS:", len(instrumentos))
 
         resultado = []
 
         for instrumento in instrumentos:
+            print("INSTRUMENTO:", instrumento)
+            print("TIPO INSTRUMENTO:", instrumento.get("tipoInstrumento"))
 
             tipo = instrumento.get("tipoInstrumento")
 
             if not tipo:
+                print("⚠️ INSTRUMENTO DESCARTADO: NO TIENE TIPO")
                 continue
 
             nombre_tipo = (
                 tipo.get("nombre") or ""
             ).strip().lower()
+            print("NOMBRE DEL TIPO:", nombre_tipo)
 
             # SOLO instrumentos cuyo tipo sea un sensor
             if not nombre_tipo.startswith("sensor"):
+                print("⚠️ INSTRUMENTO DESCARTADO POR NO SER SENSOR")
                 continue
 
             instrumento_id = instrumento["id"]

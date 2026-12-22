@@ -2,7 +2,12 @@ import pandas as pd
 
 
 def crear_dataframe(datos):
+    print("========== CREAR DATAFRAME ==========")
+    print("DATOS RECIBIDOS:", datos)
+    print("TIPO:", type(datos))
+    print("CANTIDAD:", len(datos))
     return pd.DataFrame(datos)
+
 def preparar_datos(df):
     unidades = {
         "°C": 1,

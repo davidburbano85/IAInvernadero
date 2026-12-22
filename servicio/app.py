@@ -53,7 +53,6 @@ def ejecutar(
             status_code=401,
             detail="Token de autenticación vacío."
         )
-    import traceback
 
     try:
 
