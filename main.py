@@ -38,6 +38,8 @@ def ejecutar_modelo(
     mediciones = datos_backend["mediciones"]
 
     datos = crear_dataframe(mediciones)
+    print("COLUMNAS DEL DATAFRAME:", datos.columns.tolist())
+    print("PRIMEROS REGISTROS:", datos.head())
 
     datos = preparar_datos(datos)
 
