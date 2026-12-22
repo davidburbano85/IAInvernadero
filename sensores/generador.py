@@ -41,6 +41,11 @@ class BackendClient:
             },
             timeout=30
         )
+        print("========== RESPUESTA BACKEND ==========")
+        print("STATUS:", respuesta.status_code)
+        print("URL:", respuesta.url)
+        print("WWW-AUTHENTICATE:", respuesta.headers.get("WWW-Authenticate"))
+        print("RESPUESTA:", respuesta.text[:1000])
 
         respuesta.raise_for_status()
 
