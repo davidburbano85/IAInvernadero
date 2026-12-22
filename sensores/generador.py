@@ -60,6 +60,10 @@ class BackendClient:
             f"{BACKEND_URL}/Medicion/instrumento/{instrumento_id}",
             timeout=30
         )
+        print("========== RESPUESTA MEDICIONES ==========")
+        print("INSTRUMENTO ID:", instrumento_id)
+        print("STATUS:", respuesta.status_code)
+        print("RESPUESTA:", respuesta.text)
 
         respuesta.raise_for_status()
 
